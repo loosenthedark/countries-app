@@ -28,11 +28,12 @@
 
 ### Existing Features:
 
-- When a user accesses the site, they can immediately begin browsing from a list of over two hundred individual countries displayed in alphabetical order on the main landing page
-- In order to make this task somewhat quicker and easier, they may also choose to apply any one of six available continent filters to the list of countries, again listed in alphabetical order: **Africa** | **Americas** | **Asia** | **Europe** | **Oceania** | **Other**
-- They can easily reset whatever filter they have applied by clicking on the **All** button above this continents menu
+- When a user accesses the site, they can immediately begin browsing from a list of over two hundred[^1] individual countries displayed in alphabetical order on the main landing page
+- In order to make this task somewhat quicker and easier, they may also choose to apply any one of six available continent filters to the list of countries, again listed in alphabetical order: **Africa** | **Americas** | **Antarctic** | **Asia** | **Europe** | **Oceania**
+- One additional filter marked **Disputed** can be used to display a list of countries that have ["contested or limited international recognition"](https://restcountries.com/docs/countries#field-reference)
+- They can easily reset whatever filter they have applied by clicking on the **All** button above this filters menu
 - In keeping with UX best practices, a 'back-to-top' button will appear in the bottom right-hand corner of the screen once the user has scrolled more than 500px down the landing page. Clicking on this will return them to the top of the page. Smooth scrolling has been enabled to make this functionality even more pleasing to the eye.
-- The landing page UI for each country consists of a national flag, name, capital and population
+- The landing page UI for each country consists of a national flag[^2], name, capital and population
 - Beneath this information, there is a 'MORE INFO' call-to-action button for each country - clicking on this will bring the user through to a second screen, which profiles that particular country in more granular detail
 - The country information listed on this second screen consists of:
   - **name** (displayed both in English and that particular country's native language/script)
@@ -57,7 +58,7 @@
 ### Potential Future Features/Approaches:
 
 - [Autocomplete search box](https://www.npmjs.com/package/react-search-autocomplete): this feature was initially built and then discarded due to implementation difficulties and time constraints
-- [Pagination](https://www.npmjs.com/package/react-paginate)
+- [Pagination](https://restcountries.com/docs/countries#pagination)
 - Navbar
   - to make it easier for users to return to the Home page, as the button for doing this can sometimes be hidden below the fold on the country info pages, particularly on mobile
   - if and when the site gets built out further to include additional page(s), a navbar will be necessary to guide user behaviour and enhance UX
@@ -83,7 +84,7 @@
   - [React Icons](https://react-icons.github.io/react-icons/)
 - [`npm`](https://github.com/npm/cli)
 - [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
-- [REST Countries API](https://restcountries.com/#api-endpoints-v2-all)
+- [REST Countries API](https://restcountries.com/docs/countries)
 - [Git:](https://git-scm.com/) (version control)
 - [GitHub:](https://github.com/) (remote code storage)
 - [Google Fonts](https://fonts.google.com/)
@@ -120,3 +121,7 @@ A comprehensive setup and configuration guide can be found [here](https://github
 ## Notice
 
 This site has been created for demonstration purposes only.
+
+[^1]: An earlier iteration of this site used a now-deprecated version (v2) of the REST Countries API, which did not limit the number of countries returned from its primary LIST endpoint. The current iteration uses v5, which unfortunately returns a maximum of 100 records per request (`limit` caps at 100 on the free plan). For this reason, the landing page (for viewing 'All' countries) now only renders the first 100 countries (from an overall list of 250+). One possible workaround for this restriction (outlined [here - under 'Workflow Example'](https://docs.zeroqode.com/plugins/countries#384c669b00ed802cab41ebff6d87c077)) is something I might revisit and try to implement at a later date.
+
+[^2]: In the case of so-called 'Disputed' countries (none of which have an official flag), a [placeholder flag](https://www.reddit.com/r/vexillology/comments/12e3vja/flag_of_the_day_104_the_placeholder_flag/?solution=f0bb5ded3565cc70f0bb5ded3565cc70&js_challenge=1&jsc_token=2824be10929bdc604753c70a67a1c331c74c2af4d03f561e13bf87a608f57887&jsc_orig_r=) has been used as a UI fallback

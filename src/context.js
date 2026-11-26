@@ -1,7 +1,8 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { useCallback } from 'react';
+import { getCountryCapital } from './util';
 
-const url = 'https://restcountries.com/v2/';
+const baseURL = 'https://api.restcountries.com/countries/v5';
 const AppContext = React.createContext();
 
 const AppProvider = ({ children }) => {
@@ -13,52 +14,48 @@ const AppProvider = ({ children }) => {
   // set up fetch
   const fetchCountries = useCallback(
     async (region) => {
+      const regionalURL =
+        region && region === "disputed"
+          ? baseURL + "/classification.disputed/true"
+          : region && region !== "all"
+            ? baseURL + "?limit=100&region=" + region
+            : baseURL + "?limit=100";
       // Toggle Loading to on to tell user we're fetching data:
       setLoading(true);
       try {
-        const response = await fetch(`${url}${countrySearch}`);
-        const data = await response.json();
-        const sorted_data = data.sort((a, b) => {
-          return a.name < b.name ? -1 : 1;
+        const response = await fetch(regionalURL, {
+          headers: {
+            Authorization: `Bearer ${process.env.REACT_APP_REST_COUNTRIES_API_KEY}`,
+          },
         });
-        const countriesByRegion =
-          region === 'Africa'
-            ? sorted_data.filter((item) => item.region === 'Africa')
-            : region === 'Americas'
-            ? sorted_data.filter((item) => item.region === 'Americas')
-            : region === 'Asia'
-            ? sorted_data.filter((item) => item.region === 'Asia')
-            : region === 'Europe'
-            ? sorted_data.filter((item) => item.region === 'Europe')
-            : region === 'Oceania'
-            ? sorted_data.filter((item) => item.region === 'Oceania')
-            : region === 'Other'
-            ? sorted_data.filter(
-                (item) =>
-                  item.region === 'Antarctic' ||
-                  item.region === 'Antarctic Ocean' ||
-                  item.region === 'Polar'
-              )
-            : sorted_data;
-        if (countriesByRegion) {
-          // Iterate over array of fetched countries...
-          const fetchedCountries = countriesByRegion.map((country) => {
-            // Destructure all relevant property values out of each country object...
-            const { alpha3Code, flag, name, capital, population } = country;
-            // Create a new object with simplified property names...
-            return {
-              id: alpha3Code,
-              flag,
-              name,
-              capital,
-              population,
-            };
-          });
-          // Update state value with fetched country data...
-          setCountries(fetchedCountries);
-        } else {
-          setCountries([]);
-        }
+        const { data } = await response.json();
+        const { objects } = data;
+        const sorted_data = objects.sort((a, b) => {
+          return a.names.common < b.names.common ? -1 : 1;
+        });
+        // Iterate over array of fetched countries...
+        const fetchedCountries = sorted_data.map((country) => {
+          // Destructure all relevant property values out of each country object...
+          const { codes, flag, names, capitals, population } = country;
+          const { alpha_3: alpha3Code } = codes;
+          const { common: countryName } = names;
+          const capital = getCountryCapital(capitals);
+          // Create a new object with simplified property names...
+          return {
+            id: alpha3Code,
+            flag,
+            countryName,
+            capital,
+            population,
+          };
+        });
+        // Update state value with fetched country data...
+        // NB: Additional filter for countries with no flags
+        setCountries(
+          region !== "disputed"
+            ? fetchedCountries.filter((fc) => fc.flag.url_svg !== "")
+            : fetchedCountries.filter((fc) => fc.flag.url_svg === ""),
+        );
         // Toggle Loading to off if data fetch succeeds:
         setLoading(false);
       } catch (error) {
@@ -67,7 +64,7 @@ const AppProvider = ({ children }) => {
         setLoading(false);
       }
     },
-    [countrySearch]
+    [],
   );
 
   // The useEffect hook here invokes the fetchCountries function any time a user types in the search bar (NB: state value is passed into dependency array)

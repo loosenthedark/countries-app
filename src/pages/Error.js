@@ -9,7 +9,7 @@ const Error = () => {
           Oops! Looks like you 've lost your way...
         </h1>
         <Link className='btn btn-primary' to='/'>
-          Back to home
+          Return home
         </Link>
       </div>
     </section>

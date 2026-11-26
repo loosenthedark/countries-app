@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Loading from "../components/Loading";
 import { useParams, Link } from "react-router-dom";
+import { getCountryCapital } from "../util";
 
-const url = "https://restcountries.com/v2/alpha/";
+const url = "https://api.restcountries.com/countries/v5";
 
 const CountryInfo = () => {
   const { id } = useParams();
@@ -17,30 +18,42 @@ const CountryInfo = () => {
     setLoading(true);
     async function fetchCountry() {
       try {
-        const response = await fetch(`${url}${id}`);
-        const data = await response.json();
+        const response = await fetch(`${url}/codes.alpha_3/${id}`, {
+          headers: {
+            Authorization: `Bearer ${process.env.REACT_APP_REST_COUNTRIES_API_KEY}`,
+          },
+        });
+        const { data } = await response.json();
         if (data) {
+          const { objects } = data;
+          const countryData = objects[0];
           // Destructing with (some) aliases...
           const {
             area,
             borders,
-            alpha2Code,
-            alpha3Code,
-            capital,
-            callingCodes: tel,
+            codes,
+            capitals,
+            calling_codes,
             currencies,
             demonym,
             languages,
             flag,
-            name,
-            nativeName,
+            names,
             population,
             region: location,
-            topLevelDomain: domain,
-          } = data;
+            tlds,
+          } = countryData;
+          const { common: countryName, native: nativeNames } = names;
+          const nativeName = nativeNames[Object.keys(nativeNames)[0]]?.common || ""
+          const { url_svg: flagURL } = flag;
+          const capital = getCountryCapital(capitals);
+          const { kilometers: areaKM} = area;
+          const { alpha_2: alpha2Code, alpha_3: alpha3Code} = codes;
+          const tel = calling_codes[0];
+          const domain = tlds[0];
           // Create new country object with simplified property names...
           const newCountry = {
-            area,
+            areaKM,
             borders,
             alpha2Code,
             alpha3Code,
@@ -49,8 +62,8 @@ const CountryInfo = () => {
             currencies,
             demonym,
             languages,
-            flag,
-            name,
+            flagURL,
+            countryName,
             nativeName,
             population,
             location,
@@ -80,26 +93,28 @@ const CountryInfo = () => {
   // condition 2: return user feedback message in case of empty data (API) endpoint...
   if (!country) {
     return (
-      <section className='section cocktail-section'>
-        <h2 className='section-title'> No country found! </h2>
-        <Link to='/' className='btn btn-primary'>
-          Return home
-        </Link>
+      <section className="section error-page">
+        <div className="error-container">
+          <h1 className="error-heading"> No country found! </h1>
+          <Link to="/" className="btn btn-primary">
+            Return home
+          </Link>
+        </div>
       </section>
     );
   }
   // condition 3: destructure and display properties from state value...
   const {
-    area,
+    areaKM,
     borders,
     alpha2Code,
     alpha3Code,
     capital,
     tel,
-    flag,
+    flagURL,
     currencies,
     languages,
-    name,
+    countryName,
     nativeName,
     population,
     location,
@@ -107,13 +122,13 @@ const CountryInfo = () => {
   } = country;
 
   return (
-    <section className='section country-section'>
-      <h2 className='section-title'> {name.replace(" and ", " & ")} </h2>
-      <h3 className='section-subtitle'> {nativeName} </h3>
-      <div className='country-info'>
-        <img src={flag} alt={name} />
-        <div className='country-footer'>
-          <div className='country-info-wrapper'>
+    <section className="section country-section">
+      <h2 className="section-title"> {countryName.replace(" and ", " & ")} </h2>
+      <h3 className="section-subtitle"> {nativeName} </h3>
+      <div className="country-info">
+        <img src={flagURL} alt={countryName} />
+        <div className="country-footer">
+          <div className="country-info-wrapper">
             <p>
               <span> Capital: </span> {capital}
             </p>
@@ -125,30 +140,34 @@ const CountryInfo = () => {
             </p>
             <p>
               <span> Area: </span>
-              {area
-                ? area
+              {areaKM
+                ? areaKM
                     .toString()
                     .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
                     .concat(" km²")
                 : "n/a"}
             </p>
             <p>
-              <span> Currency: </span> {currencies[0].name} (
-              {currencies[0].symbol})
+              <span> Currency: </span> {currencies[0]?.name ?? "n/a"}{" "}
+              {currencies[0]?.symbol &&
+                `(
+              ${currencies[0].symbol})`}
             </p>
             <p>
               <span> Language(s): </span>
-              {languages.map((item, index) => {
-                return item && index !== languages.length - 1 ? (
-                  <span className='language' key={index}>
-                    {`${item.name}, `}
-                  </span>
-                ) : item && index === languages.length - 1 ? (
-                  <span className='language' key={index}>
-                    {`${item.name}`}
-                  </span>
-                ) : null;
-              })}
+              {languages.length === 0
+                ? "n/a"
+                : languages.map((item, index) => {
+                    return item && index !== languages.length - 1 ? (
+                      <span className="language" key={item.name}>
+                        {`${item.name}, `}
+                      </span>
+                    ) : item && index === languages.length - 1 ? (
+                      <span className="language" key={item.name}>
+                        {`${item.name}`}
+                      </span>
+                    ) : null;
+                  })}
             </p>
             <p>
               <span> Country codes: </span> {alpha2Code} / {alpha3Code}
@@ -160,20 +179,21 @@ const CountryInfo = () => {
               <span> Top-level domain: </span> {domain}
             </p>
           </div>
-          <div className='country-info-wrapper'>
+          <div className="country-info-wrapper">
             <p>
               <span> Region: </span> {location}
             </p>
             <p>
-              <span> Neighbouring countries: </span>
+              <span> Neighbouring countries: </span>{" "}
+              {borders.length === 0 && "none"}
             </p>
-            <p className='btn-container neighbours-wrapper'>
+            <p className="btn-container neighbours-wrapper">
               {borders.map((item, index) => {
                 return item ? (
                   <Link
                     to={`/country/${item}`}
-                    className='filter-btn'
-                    key={index}
+                    className="filter-btn"
+                    key={item}
                   >
                     {item}
                   </Link>
@@ -181,8 +201,8 @@ const CountryInfo = () => {
               })}
             </p>
           </div>
-          <div className='btn-return-wrapper'>
-            <Link to='/' className='btn btn-primary btn-return'>
+          <div className="btn-return-wrapper">
+            <Link to="/" className="btn btn-primary btn-return">
               Return home
             </Link>
           </div>

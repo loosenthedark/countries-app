@@ -27,12 +27,12 @@ const CountryList = () => {
   // condition 3: return Country component (default) by iterating over the array of fetched countries made available by global context hook
   // Use an object spread operator (line 30) to give the Country component access to all necessary properties of the country object
   return (
-    <section className='section'>
-      <div className='countries-center'>
+    <section className="section">
+      <div className="countries-center">
         {" "}
-        {countries.map((country) => {
-          return <Country key={country.id} {...country} />;
-        })}{" "}
+        {countries.map((country) => (
+          <Country key={country.countryName} {...country} />
+        ))}{" "}
       </div>{" "}
     </section>
   );

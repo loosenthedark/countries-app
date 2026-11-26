@@ -1,6 +1,6 @@
-/* 
-====== 
-Global Styles 
+/*
+======
+Global Styles
 ======
 */
 
@@ -71,12 +71,17 @@ button,
     justify-content: space-between;
 }
 
-h1+.btn-container {
+h1~.btn-container {
     justify-content: center;
 }
 
-.btn-container-wrapper {
+h1~.btn-container:last-of-type {
     margin-bottom: 1.5rem;
+}
+
+.btn-container .btn-disputed {
+    background-color: #484141;
+    color: #fff;
 }
 
 .btn-container-wrapper .filter-btn {
@@ -112,9 +117,9 @@ a {
     margin-right: 1vw;
 }
 
-/* 
-====== 
-Buttons 
+/*
+======
+Buttons
 ======
 */
 
@@ -175,8 +180,8 @@ Buttons
 }
 
 
-/* 
-====== 
+/*
+======
 Error
 ======
 */
@@ -200,9 +205,9 @@ Error
 }
 
 
-/* 
-====== 
-Countries List 
+/*
+======
+Countries List
 ======
 */
 
@@ -224,9 +229,9 @@ Countries List
 }
 
 
-/* 
-====== 
-Country 
+/*
+======
+Country
 ======
 */
 
@@ -275,8 +280,8 @@ Country
 }
 
 
-/* 
-====== 
+/*
+======
 Country
 ======
 */
@@ -300,8 +305,8 @@ Country
 }
 
 
-/* 
-====== 
+/*
+======
 Loader
 ======
 */
@@ -373,8 +378,8 @@ Loader
 }
 
 
-/* 
-====== 
+/*
+======
 Media Queries
 ======
 */
@@ -478,7 +483,8 @@ Media Queries
     .neighbours-wrapper .filter-btn:nth-child(8),
     .neighbours-wrapper .filter-btn:nth-child(10),
     .neighbours-wrapper .filter-btn:nth-child(12),
-    .neighbours-wrapper .filter-btn:nth-child(14) {
+    .neighbours-wrapper .filter-btn:nth-child(14),
+    .neighbours-wrapper .filter-btn:nth-child(16) {
         margin-right: 0;
         width: 12.5rem;
         margin-bottom: 1vw;
@@ -519,15 +525,20 @@ Media Queries
         justify-content: space-between;
         margin: 0 auto;
     }
-    h1+.btn-container {
+    h1~.btn-container {
         width: 100%;
     }
     .btn-primary {
         width: 25vw;
     }
-    h1+.btn-container>.filter-btn {
-        width: 26vw;
+    h1~.btn-container>.filter-btn {
+        width: calc(22.08% + 5vw);
+    }
+    h1~.btn-container>.filter-btn:first-of-type {
         margin-bottom: 1.25rem;
+    }
+    h1~.btn-container>.filter-btn:last-of-type {
+        margin-top: 1.25rem;
     }
     .btn-container-wrapper>.btn-container {
         margin: 0;
@@ -557,16 +568,6 @@ Media Queries
         margin-top: 0;
         font-size: 1.65rem;
     }
-    .country-info .country-footer {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: flex-start;
-    }
-    .country-info-wrapper:first-of-type {
-        width: 40%;
-        padding-left: 10vw;
-    }
     .country-info-wrapper:nth-of-type(2) {
         width: 60%;
     }
@@ -590,35 +591,54 @@ Media Queries
         margin-right: auto;
     }
     .btn-container-wrapper>.btn-container:first-of-type>.filter-btn:nth-of-type(3) {
-        margin-right: 2.1vw;
+        margin-right: 1.25vw;
     }
     .btn-container-wrapper>.btn-container:nth-of-type(2)>.filter-btn:nth-of-type(1) {
-        margin-left: 2.1vw;
+        margin-left: 1.25vw;
     }
-    h1+.btn-container>.filter-btn,
     .btn-primary {
         width: 23vw;
         max-width: 18.25rem;
     }
-    .country-info {
-        margin-right: 8rem;
-    }
-    .section-title,
-    .section-subtitle {
-        margin-left: 4rem;
-    }
-    .country-info>img,
-    .btn-return-wrapper .btn-primary {
-        position: relative;
-        left: 6rem;
+    h1~.btn-container>.filter-btn {
+        width: calc(25.2% + 2.5vw);
+        max-width: calc(272px + 2.5vw);
     }
     .country-footer p:nth-of-type(5) {
         max-width: unset;
         width: 23rem;
-        position: relative;
-        left: -4vw;
     }
     img {
         height: 11rem;
+    }
+    .filter-btn {
+        width: 28%;
+    }
+}
+
+@media screen and (min-width: 1440px) {
+    .btn-container-wrapper {
+        max-width: 80vw;
+    }
+    h1~.btn-container>.filter-btn {
+        max-width: unset;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .btn-container-wrapper>.btn-container:first-of-type>.filter-btn:nth-of-type(3) {
+        margin-right: 1.1vw;
+    }
+    .btn-container-wrapper>.btn-container:nth-of-type(2)>.filter-btn:nth-of-type(1) {
+        margin-left: 1.1vw;
+    }
+}
+
+@media screen and (min-width: 1800px) {
+    .btn-container-wrapper>.btn-container:first-of-type>.filter-btn:nth-of-type(3) {
+        margin-right: 0.9vw;
+    }
+    .btn-container-wrapper>.btn-container:nth-of-type(2)>.filter-btn:nth-of-type(1) {
+        margin-left: 0.9vw;
     }
 }
