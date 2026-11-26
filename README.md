@@ -2,7 +2,7 @@
 
 <p align="center"><img src="https://user-images.githubusercontent.com/48750933/125585707-f5e0ade0-2acf-4dd0-8dd3-ec6487cfbbe3.png" alt="device screenshots mockup" width="60%" height="auto"><img src="https://user-images.githubusercontent.com/48750933/125586248-561b3097-8ff0-44bd-9ff2-4c4cc6303e53.png" alt="Country info page screenshot mockups on mobile and tablet device sizes" width="30%" height="auto"></p>
 
-<h4 align="center"><a href="https://4o0ez.csb.app/">Live link to deployed project</a> (CodeSandbox) | <a href="https://loosenthedark-countries.netlify.app/">Alternative link</a> (Netlify)</h4>
+<h4 align="center"><a href="https://redesigned-robot-wg4qw75j6x6hgxjq-3000.app.github.dev/">Live link to deployed project</a> (GitHub Codespaces) | <a href="https://loosenthedark-countries.netlify.app/">Alternative link</a> (Netlify)</h4>
 
 ## User Experience
 
@@ -90,7 +90,7 @@
 - [Google Fonts](https://fonts.google.com/)
 - [Coolors](https://coolors.co/)
 - [Am I Responsive](http://ami.responsivedesign.is/#) & [LambdaTest](https://www.lambdatest.com/selenium-automation/) (testing)
-- [Netlify](https://www.netlify.com/) & [CodeSandbox](https://codesandbox.io/) (deployment)
+- [Netlify](https://www.netlify.com/) & [GH Codespaces](https://redesigned-robot-wg4qw75j6x6hgxjq-3000.app.github.dev/) (deployment)
 
 ## Testing
 
@@ -100,7 +100,7 @@
 
 ## Deployment
 
-The site has been imported to **CodeSandbox** (via **GitHub**) to facilitate deployment. A fully-operational live version can be viewed [here](https://4o0ez.csb.app/). There is also a [backup deployment](https://loosenthedark-countries.netlify.app/) currently live on **Netlify**.
+The site has been imported to **GitHub Codespaces** to facilitate deployment. A fully-operational live version can be viewed [here](https://redesigned-robot-wg4qw75j6x6hgxjq-3000.app.github.dev/). There is also a [backup deployment](https://loosenthedark-countries.netlify.app/) currently live on **Netlify**.
 
 ### Manual build:
 
@@ -113,8 +113,6 @@ A comprehensive setup and configuration guide can be found [here](https://github
 - ['How to create a Scroll To Top button in React JS ?'](https://www.geeksforgeeks.org/how-to-create-a-scroll-to-top-button-in-react-js/) (GeeksForGeeks)
 
 - ['Spinner loader animation with ReactJs and CSS](https://www.youtube.com/watch?v=UeGUngMEbKU) (YouTube tutorial)
-
-- ['Open Any Public GitHub Repo in Codesandbox in 3 Seconds'](https://www.youtube.com/watch?v=Typ-gTvZ5WM) (YouTube demo)
 
 - [John Smilga](https://www.johnsmilga.com/) React tutorials
 
